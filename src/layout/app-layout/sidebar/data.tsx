@@ -16,6 +16,8 @@ export const navItems: NavItem[] = [
     { key: "servers", path: "/servers" },
     { key: "services", path: "/services" },
     { key: "databases", path: "/databases" },
+    { key: "environments", path: "/environments" },
+    { key: "data-sources", path: "/data-sources" },
     { key: "domains", path: "/domains" },
     { key: "storage", path: "/storage" },
   ] },

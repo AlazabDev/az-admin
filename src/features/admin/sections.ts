@@ -10,6 +10,8 @@ export const adminSections = [
   "servers",
   "services",
   "databases",
+  "environments",
+  "data-sources",
   "domains",
   "storage",
   "integrations",
