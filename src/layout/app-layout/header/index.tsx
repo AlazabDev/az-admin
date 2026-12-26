@@ -1,139 +1,39 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Field } from "@/components/ui/field";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
 import { useSidebar } from "@/components/ui/sidebar";
-import { Link } from "@/i18n/navigation";
-import { HorizontalDotsIcon, MenuTwoIcon, SearchIcon, XIcon } from "@/icons";
-import NotificationDropdown from "@/layout/header/notification-dropdown";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { MenuTwoIcon } from "@/icons";
 import ThemeToggleButton from "@/layout/header/theme-toggler";
-import UserDropdown from "@/layout/header/user-dropdown";
-import { cn } from "@/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
 export default function AppHeader() {
-  const t = useTranslations("header");
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);
-  const { openMobile, toggleSidebar } = useSidebar();
-
-  const toggleApplicationMenu = () => {
-    setApplicationMenuOpen(!isApplicationMenuOpen);
-  };
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-        event.preventDefault();
-        inputRef.current?.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
+  const t = useTranslations("admin");
+  const header = useTranslations("header");
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { toggleSidebar } = useSidebar();
   return (
-    <header className="sticky top-0 z-50 flex w-full shrink-0 border-gray-200 bg-white xl:border-b dark:border-gray-800 dark:bg-gray-900">
-      <div className="flex grow flex-col items-center justify-between xl:flex-row xl:px-6">
-        {/* Left side content */}
-        <div className="flex w-full items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 sm:gap-4 xl:justify-normal xl:border-b-0 xl:px-0 xl:py-4 dark:border-gray-800">
-          <Button
-            variant="outline"
-            size="icon"
-            className="text-gray-500 lg:size-11 dark:text-gray-400"
-            onClick={toggleSidebar}
-            aria-label={t("toggleSidebar")}
-          >
-            {openMobile ? (
-              <XIcon className="size-6" />
-            ) : (
-              <MenuTwoIcon className="size-auto! rtl:-scale-x-100" />
-            )}
-          </Button>
-
-          <Link href="/" className="xl:hidden">
-            <Image
-              width={154}
-              height={32}
-              className="dark:hidden"
-              src="/images/logo/logo.svg"
-              alt="Logo"
-            />
-            <Image
-              width={154}
-              height={32}
-              className="hidden dark:block"
-              src="/images/logo/logo-dark.svg"
-              alt="Logo"
-            />
-          </Link>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleApplicationMenu}
-            aria-label="Toggle application menu"
-            className="text-gray-700 xl:hidden dark:text-gray-400"
-          >
-            <HorizontalDotsIcon />
-          </Button>
-
-          <div className="hidden xl:block">
-            <form onSubmit={(e) => e.preventDefault()}>
-              <Field className="xl:w-107.5">
-                <InputGroup className="border-gray-200 bg-transparent dark:border-gray-800 dark:bg-white/3">
-                  <InputGroupAddon align="inline-start">
-                    <SearchIcon className="size-5 text-gray-500 dark:text-gray-400" />
-                  </InputGroupAddon>
-                  <InputGroupInput
-                    ref={inputRef}
-                    type="text"
-                    placeholder={t("searchPlaceholder")}
-                    className="text-gray-800 placeholder:text-gray-400 dark:text-white/90 dark:placeholder:text-white/30"
-                  />
-                  <InputGroupAddon align="inline-end">
-                    <Badge
-                      variant="light"
-                      color="gray"
-                      size="sm"
-                      className="cursor-pointer gap-0.5 rounded-lg border border-gray-200 bg-gray-50 px-1.75 py-[4.5px] text-xs tracking-[-0.2px] text-gray-500 shadow-none dark:border-gray-800 dark:bg-white/3 dark:text-gray-400"
-                    >
-                      <span>⌘</span>
-                      <span>K</span>
-                    </Badge>
-                  </InputGroupAddon>
-                </InputGroup>
-              </Field>
-            </form>
-          </div>
-        </div>
-
-        {/* Right side content */}
-        <div
-          className={cn(
-            "flex w-full items-center justify-between gap-4 px-5 py-4 shadow-theme-md xl:flex xl:justify-end xl:px-0 xl:shadow-none",
-            isApplicationMenuOpen ? "flex" : "hidden",
-          )}
-        >
-          <div className="flex items-center gap-2 2xsm:gap-3">
-            <ThemeToggleButton />
-
-            <NotificationDropdown />
-          </div>
-          <UserDropdown />
-        </div>
+    <header className="sticky top-0 z-50 flex min-h-16 items-center justify-between gap-3 border-b border-gray-200 bg-white px-3 py-3 md:px-6 dark:border-gray-800 dark:bg-gray-900">
+      <div className="flex min-w-0 items-center gap-3">
+        <Button variant="outline" size="icon" onClick={toggleSidebar} aria-label={header("toggleSidebar")}>
+          <MenuTwoIcon className="size-5 rtl:-scale-x-100" />
+        </Button>
+        <Link href="/" className="flex min-w-0 items-center gap-2">
+          <Image src="/images/logo/logo.svg" alt="ALAZAB" width={32} height={32} className="rounded bg-white xl:hidden" />
+          <span className="truncate font-semibold text-alazab-navy dark:text-white">{t("product")}</span>
+        </Link>
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        <label className="sr-only" htmlFor="admin-locale">{t("selectLanguage")}</label>
+        <select id="admin-locale" value={locale} onChange={(event) => router.replace(pathname, { locale: event.target.value as Locale })} className="rounded-lg border border-gray-200 bg-white px-2 py-2 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+          <option value="ar">العربية</option><option value="en">English</option>
+        </select>
+        <ThemeToggleButton />
+        <a href="https://profile.alazab.com" className="hidden rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-alazab-navy sm:inline-flex dark:border-gray-700 dark:text-white">{t("openProfile")}</a>
       </div>
     </header>
   );

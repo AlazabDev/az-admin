@@ -1,0 +1,20 @@
+import { Card } from "@/components/ui/card";
+import { isAdminSection } from "@/features/admin/sections";
+import { Link } from "@/i18n/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+
+export default async function SectionPage({ params }: { params: Promise<{ locale: string; section: string }> }) {
+  const { locale, section } = await params;
+  if (!isAdminSection(section)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations("admin");
+  const sidebar = await getTranslations("sidebar.items");
+  return (
+    <div className="space-y-5">
+      <Link href="/" className="text-sm font-medium text-brand-500 dark:text-brand-300">{t("returnHome")}</Link>
+      <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">{sidebar(section)}</h1>
+      <Card><span className="w-fit rounded-full bg-alazab-surface px-3 py-1 text-sm text-alazab-muted dark:bg-gray-800 dark:text-gray-300">{t("notConnected")}</span><p className="max-w-2xl text-gray-600 dark:text-gray-300">{t("sectionDescription")}</p></Card>
+    </div>
+  );
+}

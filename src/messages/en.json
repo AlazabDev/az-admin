@@ -13,7 +13,7 @@
   },
   "sidebar": {
     "groups": {
-      "menu": "Menu",
+      "menu": "Administration",
       "support": "Support",
       "others": "Others"
     },
@@ -22,7 +22,7 @@
       "pro": "pro"
     },
     "items": {
-      "dashboard": "Dashboard",
+      "dashboard": "Overview",
       "ecommerceHome": "Ecommerce",
       "analytics": "Analytics",
       "marketing": "Marketing",
@@ -122,7 +122,36 @@
       "supportReply": "Support Reply",
       "email": "Email",
       "inbox": "Inbox",
-      "inboxDetails": "Details"
+      "inboxDetails": "Details",
+      "identity": "Identity",
+      "users": "Users",
+      "organizations": "Organizations",
+      "roles": "Roles",
+      "permissions": "Permissions",
+      "sessions": "Sessions",
+      "platform": "Platform",
+      "applications": "Applications",
+      "projects": "Projects",
+      "servers": "Servers",
+      "services": "Services",
+      "databases": "Databases",
+      "domains": "Domains",
+      "storage": "Storage",
+      "integrationsGroup": "Integrations",
+      "api-gateway": "API Gateway",
+      "mcp": "MCP Servers",
+      "webhooks": "Webhooks",
+      "intelligence": "Artificial intelligence",
+      "agents": "Agents",
+      "models": "Models",
+      "securityGroup": "Security",
+      "secrets": "Secrets",
+      "operations": "Operations",
+      "monitoring": "Monitoring",
+      "notifications": "Notifications",
+      "audit-logs": "Audit logs",
+      "systemGroup": "System",
+      "settings": "Settings"
     },
     "widget": {
       "title": "#1 Tailwind CSS Dashboard",
@@ -864,6 +893,35 @@
         "completed": "Completed",
         "inProgress": "In Progress"
       }
+    }
+  },
+  "admin": {
+    "product": "Administration Center",
+    "overview": "System overview",
+    "overviewDescription": "Manage the ALAZAB digital platform from one place.",
+    "phaseTitle": "Foundation preview",
+    "phaseDescription": "Authentication and service connections are not configured yet. No live operational data is displayed.",
+    "notConnected": "Not connected",
+    "notChecked": "Not checked",
+    "noData": "No data available",
+    "serviceHealth": "Service health",
+    "selectLanguage": "Language",
+    "theme": "Toggle theme",
+    "openProfile": "Account portal",
+    "authTitle": "Central authentication",
+    "authDescription": "AZ-Auth is not connected yet. Sign-in and account registration are unavailable in this development phase.",
+    "returnHome": "Back to overview",
+    "sectionDescription": "This section is prepared for the central administration registry. Live data and actions will be enabled after its integration is configured.",
+    "unknown": "Unknown",
+    "preview": "Development preview",
+    "browse": "Open section",
+    "services": {
+      "az-auth": "AZ-Auth",
+      "az-db": "AZ-DB",
+      "mcp": "MetaMCP",
+      "secrets": "AZ-Secrets",
+      "supcloud": "SupCloud",
+      "foundry": "Foundry"
     }
   }
 }

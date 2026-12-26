@@ -1,12 +1,6 @@
-import SignUpForm from "@/components/others/auth/sign-up";
-import { Metadata } from "next";
+import AuthPending from "@/components/admin/auth-pending";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Next.js SignUp Page | TailAdmin - Next.js Dashboard Template",
-  description: "This is Next.js SignUp Page TailAdmin Dashboard Template",
-  // other metadata
-};
+export const metadata: Metadata = { title: "Central authentication" };
 
-export default function SignUp() {
-  return <SignUpForm />;
-}
+export default function AuthPage() { return <AuthPending />; }
