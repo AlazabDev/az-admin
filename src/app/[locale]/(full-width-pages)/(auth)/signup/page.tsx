@@ -1,6 +1,6 @@
-import AuthPending from "@/components/admin/auth-pending";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = { title: "Central authentication" };
-
-export default function AuthPage() { return <AuthPending />; }
+import { redirect } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+export default async function SignUpPage({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  return redirect({ href: "/signin", locale });
+}

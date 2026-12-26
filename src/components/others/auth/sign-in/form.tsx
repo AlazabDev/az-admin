@@ -35,7 +35,7 @@ export default function SignInFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async (_data: SignInFormData) => {
+  const handleFormSubmit = async () => {
     // handle submit action
   };
 

@@ -6,7 +6,7 @@ Next.js 16 (App Router) · React 19 · strict TypeScript · Tailwind CSS v4 · n
 - Path alias `@/*` → `src/*`. Use it for cross-folder imports; relative imports within a feature folder.
 - Don't install new packages without asking the user. Check `package.json` first. Most needs are already covered.
 
-- All development targets `dev`; do not change `main`. The foundation is a read-only preview until AZ-Auth integration. Do not invent operational data or expose secrets.
+- All development targets `dev`; do not change `main`. AZ-Auth v2 is the central identity provider; validate every protected page/action via server/auth/session.ts. Never use an unverified client role or create a duplicate identity database. Do not invent operational data or expose secrets.
 - Use approved tokens: navy `#030957`, white `#FFFFFF`, light gray `#F3F4F6`, gray `#6B7280`, gold `#FFB900`. Keep functional status colors separate.
 - The original demonstration routes are under `(admin)/lab` and are available only in local development.
 

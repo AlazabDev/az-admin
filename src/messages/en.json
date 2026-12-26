@@ -922,6 +922,42 @@
       "secrets": "AZ-Secrets",
       "supcloud": "SupCloud",
       "foundry": "Foundry"
-    }
+    },
+    "identityConnected": "Central identity verified",
+    "otherServicesPending": "AZ-Auth is connected. Other service integrations are not configured yet.",
+    "verified": "Verified"
+  },
+  "auth": {
+    "title": "Sign in to ALAZAB",
+    "description": "Use the central identity portal. Verified MFA and a platform administrator or owner role are required.",
+    "login": "Sign in with AZ-Auth",
+    "switchAccount": "Use another account",
+    "confirmIdentity": "Confirm the verified account to open an administrative session.",
+    "continue": "Continue",
+    "checking": "Verifying…",
+    "noRegistration": "Administrative accounts are managed in AZ-Auth. Public registration is unavailable.",
+    "required": "Sign in to continue.",
+    "invalid": "The session is invalid or expired. Sign in again.",
+    "forbidden": "This account is not authorized for this operation.",
+    "unavailable": "AZ-Auth could not verify the session. Try again.",
+    "signedout": "You have signed out of AZ-Admin.",
+    "logout": "Sign out",
+    "administrator": "Administrator",
+    "currentIdentity": "Verified identity",
+    "email": "Email",
+    "userId": "User ID",
+    "roles": "Central roles",
+    "assurance": "Assurance",
+    "mfaVerified": "MFA verified at issuance (AAL2)",
+    "issued": "Issued",
+    "expires": "Expires",
+    "sessionId": "Session ID",
+    "ownerAccess": "Owner-only operations",
+    "allowed": "Allowed",
+    "denied": "Denied",
+    "centralManagement": "User and role changes are performed in the central identity portal. This application does not duplicate identity data or hold central Auth credentials.",
+    "manageCentral": "Manage in AZ-Auth",
+    "language": "Language",
+    "manageTokens": "Manage central tokens"
   }
 }

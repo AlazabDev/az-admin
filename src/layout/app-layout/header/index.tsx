@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import type { AdminIdentity } from "@/features/auth/contract";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -9,13 +11,19 @@ import ThemeToggleButton from "@/layout/header/theme-toggler";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 
-export default function AppHeader() {
+export default function AppHeader({ identity }: { identity: AdminIdentity }) {
   const t = useTranslations("admin");
   const header = useTranslations("header");
+  const auth = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const { toggleSidebar } = useSidebar();
+  useEffect(() => {
+    const delay = Math.max(0, identity.expiresAt * 1000 - Date.now());
+    const timer = setTimeout(() => window.location.replace("/signin?reason=required"), delay);
+    return () => clearTimeout(timer);
+  }, [identity.expiresAt]);
   return (
     <header className="sticky top-0 z-50 flex min-h-16 items-center justify-between gap-3 border-b border-gray-200 bg-white px-3 py-3 md:px-6 dark:border-gray-800 dark:bg-gray-900">
       <div className="flex min-w-0 items-center gap-3">
@@ -33,6 +41,8 @@ export default function AppHeader() {
           <option value="ar">العربية</option><option value="en">English</option>
         </select>
         <ThemeToggleButton />
+        <span className="hidden max-w-40 truncate text-sm text-gray-600 md:block dark:text-gray-300">{identity.name || identity.email || auth("administrator")}</span>
+        <form action="/api/auth/logout" method="post"><Button type="submit" variant="outline" size="sm">{auth("logout")}</Button></form>
         <a href="https://profile.alazab.com" className="hidden rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-alazab-navy sm:inline-flex dark:border-gray-700 dark:text-white">{t("openProfile")}</a>
       </div>
     </header>

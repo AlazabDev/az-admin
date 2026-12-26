@@ -38,7 +38,7 @@ export default function SignUpFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async (_data: SignUpFormData) => {
+  const handleFormSubmit = async () => {
     // handle submit action
   };
 

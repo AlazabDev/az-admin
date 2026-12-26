@@ -12,6 +12,7 @@ cp .env.example .env.local
 npm run dev
 npm run check:foundation
 npm run lint
+npm run test:auth
 npm run typecheck
 npm run build
 ```
@@ -22,7 +23,7 @@ npm run build
 - ALAZAB brand: navy `#030957`, white `#FFFFFF`, light gray `#F3F4F6`, gray `#6B7280`, gold `#FFB900`.
 - Administration navigation and 23 section routes; overview displays no fake metrics.
 - Original template example pages live under `/lab/*` in local development only.
-- AZ-Auth, registry, infrastructure and monitoring are not connected yet. Do not deploy this unauthenticated development preview as an operational admin panel.
+- AZ-Auth portal v2 is the identity source. The server verifies the application-scoped token, role, expiry and revocation; identity administration remains in AZ-Auth. Configure AZ_ADMIN_ORIGIN and AZ_AUTH_PUBLISHABLE_KEY. See docs/phase-2-identity.md. Registry/infrastructure/monitoring remain future phases.
 - No database migrations, secrets or new packages are included.
 
 ## License
