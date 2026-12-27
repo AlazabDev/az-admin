@@ -153,7 +153,8 @@
       "systemGroup": "System",
       "settings": "Settings",
       "environments": "Environments",
-      "data-sources": "Data sources"
+      "data-sources": "Data sources",
+      "infrastructure": "Infrastructure"
     },
     "widget": {
       "title": "#1 Tailwind CSS Dashboard",
@@ -1050,5 +1051,67 @@
       "version": "Version",
       "kind": "Type"
     }
+  },
+  "infrastructure": {
+    "readOnly": "Infrastructure — read-only diagnostics",
+    "checkedAt": "Report generated: {date}",
+    "unavailable": "Source unavailable",
+    "checking": "Checking…",
+    "refresh": "Refresh checks",
+    "services": "Service connections",
+    "probeScope": "HTTP reachability is not server or database health",
+    "response": "HTTP {status} · {ms} ms",
+    "version": "Version {version}",
+    "dbVerified": "Database confirmed by SupCloud health",
+    "dbUnhealthy": "Database reported unhealthy",
+    "fleetMetrics": "Authenticated fleet metrics",
+    "openConsole": "Open SupCloud console",
+    "metricsUnavailable": "No authenticated fleet metrics available; management remains in SupCloud.",
+    "cloudProjects": "Hosted Supabase projects",
+    "cloudCount": "{total} verified references · {live} refreshed by Management API",
+    "snapshotNotice": "A dated observation is shown when live access is not configured or a project could not be refreshed. Provider status is not a database query.",
+    "search": "Search projects, references, regions or statuses",
+    "project": "Project",
+    "region": "Region",
+    "providerStatus": "Provider status",
+    "evidence": "Source / date",
+    "registryMatch": "Registry link",
+    "live": "Live Management API",
+    "observed": "Dated connector observation",
+    "noResults": "No matching projects.",
+    "registry": "Central registry",
+    "registryNotice": "Recorded infrastructure and actual registry relationships. A project matches only by an exact database code equal to its Supabase reference. No unregistered records are inserted automatically.",
+    "empty": "No records registered",
+    "linkedSystem": "System: {name}",
+    "linkedEnvironment": "Environment: {name}",
+    "firstPage": "First 100 records only; open the registry for additional pages.",
+    "state": {
+      "healthy": "Verified",
+      "reachable": "HTTP reachable",
+      "degraded": "Degraded",
+      "access_required": "Access required",
+      "unavailable": "Unavailable",
+      "invalid_response": "Unexpected response / configuration",
+      "rate_limited": "Rate limited",
+      "not_configured": "Not configured",
+      "partial": "Partially refreshed",
+      "redirected": "Redirected"
+    },
+    "match": {
+      "matched": "Linked",
+      "unmatched": "Not linked",
+      "unknown": "Not verified",
+      "ambiguous": "Duplicate link"
+    },
+    "metrics": {
+      "supcloud_accounts_total": "Accounts",
+      "supcloud_accounts_safe": "Safe",
+      "supcloud_accounts_critical": "Critical",
+      "supcloud_jobs_queued": "Queued jobs",
+      "supcloud_incidents_open": "Open incidents"
+    },
+    "hosts": "Documented hosts",
+    "hostsNotice": "Evidence from dated execution handovers, not current VM health or a complete provider inventory.",
+    "evidenceLink": "Verification record"
   }
 }

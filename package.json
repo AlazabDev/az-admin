@@ -11,7 +11,8 @@
     "check:foundation": "node scripts/check-foundation.mjs",
     "test:auth": "node --experimental-strip-types --test tests/auth.test.mjs",
     "test:smoke": "node scripts/smoke-auth.mjs",
-    "test:registry": "node --test tests/registry.test.mjs"
+    "test:registry": "node --test tests/registry.test.mjs",
+    "test:infrastructure": "node --experimental-strip-types --test tests/infrastructure.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

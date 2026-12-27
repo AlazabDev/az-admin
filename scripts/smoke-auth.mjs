@@ -8,12 +8,14 @@ try {
   let ready = false;
   for(let i=0;i<40;i++){try{if((await get("/signin")).status===200){ready=true;break;}}catch{}await delay(500);}
   assert.ok(ready,"server started");
-  for (const path of ["/","/users","/roles","/permissions","/sessions","/secrets","/applications","/projects","/servers","/services","/databases","/environments","/data-sources","/lab/profile"]) {
+  for (const path of ["/","/users","/roles","/permissions","/sessions","/secrets","/applications","/projects","/infrastructure","/servers","/services","/databases","/environments","/data-sources","/lab/profile"]) {
     const response=await get(path);
     assert.ok([302,303,307,308,404].includes(response.status),path+" must not be publicly accessible");
     if(response.status!==404) assert.match(response.headers.get("location")||"",/\/signin/);
   }
   assert.equal((await get("/api/auth/session")).status,401);
+  assert.equal((await get("/api/infrastructure")).status,401);
+  assert.equal((await get("/api/infrastructure",{method:"POST",headers:{origin}})).status,405);
   const registryBody=JSON.stringify({resource:"services",action:"list"});
   assert.equal((await get("/api/registry",{method:"POST",headers:{origin,"content-type":"application/json"},body:registryBody})).status,401);
   assert.equal((await get("/api/registry",{method:"POST",headers:{origin:"https://other.invalid","content-type":"application/json"},body:registryBody})).status,403);

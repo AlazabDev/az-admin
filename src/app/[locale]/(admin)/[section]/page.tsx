@@ -1,3 +1,4 @@
+import InfrastructureSection from "@/components/admin/infrastructure";
 import RegistrySection from "@/components/admin/registry";
 import { isRegistryResource } from "@/features/registry/contract";
 import IdentitySection from "@/components/admin/identity";
@@ -21,7 +22,7 @@ export default async function SectionPage({ params }: { params: Promise<{ locale
     <div className="space-y-5">
       <Link href="/" className="text-sm font-medium text-brand-500 dark:text-brand-300">{t("returnHome")}</Link>
       <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">{sidebar(section)}</h1>
-      {!canAccessSection(identity, section) ? <Card><p>{auth("forbidden")}</p></Card> : ["users","roles","permissions","sessions"].includes(section) ? <IdentitySection identity={identity} section={section} locale={locale} /> : isRegistryResource(section) ? <RegistrySection key={section} resource={section} /> : <Card><span className="w-fit rounded-full bg-alazab-surface px-3 py-1 text-sm text-alazab-muted dark:bg-gray-800 dark:text-gray-300">{t("notConnected")}</span><p className="max-w-2xl text-gray-600 dark:text-gray-300">{t("sectionDescription")}</p></Card>}
+      {!canAccessSection(identity, section) ? <Card><p>{auth("forbidden")}</p></Card> : ["users","roles","permissions","sessions"].includes(section) ? <IdentitySection identity={identity} section={section} locale={locale} /> : section === "infrastructure" ? <InfrastructureSection /> : isRegistryResource(section) ? <RegistrySection key={section} resource={section} /> : <Card><span className="w-fit rounded-full bg-alazab-surface px-3 py-1 text-sm text-alazab-muted dark:bg-gray-800 dark:text-gray-300">{t("notConnected")}</span><p className="max-w-2xl text-gray-600 dark:text-gray-300">{t("sectionDescription")}</p></Card>}
     </div>
   );
 }

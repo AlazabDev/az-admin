@@ -20,6 +20,7 @@ jobs:
       - run: npm run check:foundation
       - run: npm run test:auth
       - run: npm run test:registry
+      - run: npm run test:infrastructure
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build

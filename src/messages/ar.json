@@ -153,7 +153,8 @@
       "systemGroup": "النظام",
       "settings": "الإعدادات",
       "environments": "البيئات",
-      "data-sources": "مصادر البيانات"
+      "data-sources": "مصادر البيانات",
+      "infrastructure": "البنية التحتية"
     },
     "widget": {
       "title": "مختبر المكونات",
@@ -1050,5 +1051,67 @@
       "version": "الإصدار",
       "kind": "النوع"
     }
+  },
+  "infrastructure": {
+    "readOnly": "البنية التحتية — فحوص قراءة فقط",
+    "checkedAt": "وقت إنشاء التقرير: {date}",
+    "unavailable": "المصدر غير متاح",
+    "checking": "جارٍ الفحص…",
+    "refresh": "تحديث الفحوصات",
+    "services": "اتصالات الخدمات",
+    "probeScope": "استجابة HTTP لا تثبت صحة الخادم أو قاعدة البيانات",
+    "response": "HTTP {status} · {ms} مللي ثانية",
+    "version": "الإصدار {version}",
+    "dbVerified": "أكد SupCloud صحة قاعدة بياناته",
+    "dbUnhealthy": "أبلغ SupCloud عن عدم صحة قاعدة بياناته",
+    "fleetMetrics": "مؤشرات الأسطول المصرح بها",
+    "openConsole": "فتح لوحة SupCloud",
+    "metricsUnavailable": "لا تتوفر مؤشرات الأسطول المصرح بها؛ إدارة التشغيل من SupCloud.",
+    "cloudProjects": "مشروعات Supabase المستضافة",
+    "cloudCount": "{total} مرجع موثق · {live} مُحدّث عبر Management API",
+    "snapshotNotice": "تُعرض الملاحظة المؤرخة عند عدم ضبط الاتصال الحي أو تعذر تحديث مشروع. حالة المزود ليست استعلامًا لقاعدة البيانات.",
+    "search": "بحث بالمشروع أو المرجع أو المنطقة أو الحالة",
+    "project": "المشروع",
+    "region": "المنطقة",
+    "providerStatus": "حالة المزود",
+    "evidence": "المصدر والتاريخ",
+    "registryMatch": "الربط بالسجل",
+    "live": "Management API مباشر",
+    "observed": "ملاحظة موثقة مؤرخة",
+    "noResults": "لا توجد مشروعات مطابقة.",
+    "registry": "السجل المركزي",
+    "registryNotice": "جرد البنية التحتية والعلاقات المسجلة فعليًا. يُطابق مشروع Supabase فقط بكود قاعدة بيانات يساوي مرجعه. لا تُضاف موارد للسجل تلقائيًا.",
+    "empty": "لا توجد سجلات مسجلة",
+    "linkedSystem": "النظام: {name}",
+    "linkedEnvironment": "البيئة: {name}",
+    "firstPage": "أول 100 سجل فقط؛ افتح السجل لمتابعة الصفحات.",
+    "state": {
+      "healthy": "تم التحقق",
+      "reachable": "HTTP متاح",
+      "degraded": "متدهور",
+      "access_required": "يتطلب الوصول",
+      "unavailable": "غير متاح",
+      "invalid_response": "رد أو إعداد غير متوقع",
+      "rate_limited": "حد الطلبات",
+      "not_configured": "لم يُضبط الاتصال",
+      "partial": "تحديث جزئي",
+      "redirected": "إعادة توجيه"
+    },
+    "match": {
+      "matched": "مرتبط",
+      "unmatched": "غير مرتبط",
+      "unknown": "لم يتم التحقق",
+      "ambiguous": "ربط مكرر"
+    },
+    "metrics": {
+      "supcloud_accounts_total": "الحسابات",
+      "supcloud_accounts_safe": "آمنة",
+      "supcloud_accounts_critical": "حرجة",
+      "supcloud_jobs_queued": "المهام المنتظرة",
+      "supcloud_incidents_open": "الحوادث المفتوحة"
+    },
+    "hosts": "خوادم موثقة",
+    "hostsNotice": "شواهد من سجلات التنفيذ المؤرخة وليست فحصًا لحظيًا للخادم أو جردًا كاملاً لمزود الخدمة.",
+    "evidenceLink": "مرجع التحقق"
   }
 }
