@@ -1,10 +1,14 @@
-# AGENTS.md — TailAdmin Pro
+# AGENTS.md — AZ-Admin / ALAZAB
 
 Next.js 16 (App Router) · React 19 · strict TypeScript · Tailwind CSS v4 · next-intl v4 · Base UI · react-hook-form + zod · TanStack Table · ApexCharts · FullCalendar · Swiper · flatpickr
 
 - Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint` (`eslint .`). Format with Prettier (`prettier-plugin-tailwindcss` sorts classes). Node >= 20.9.
 - Path alias `@/*` → `src/*`. Use it for cross-folder imports; relative imports within a feature folder.
 - Don't install new packages without asking the user. Check `package.json` first. Most needs are already covered.
+
+- All development targets `dev`; do not change `main`. AZ-Auth v2 is the central identity provider; validate every protected page/action via server/auth/session.ts. Never use an unverified client role or create a duplicate identity database. Do not invent operational data or expose secrets.
+- Use approved tokens: navy `#030957`, white `#FFFFFF`, light gray `#F3F4F6`, gray `#6B7280`, gold `#FFB900`. Keep functional status colors separate.
+- The original demonstration routes are under `(admin)/lab` and are available only in local development.
 
 ## Repo map
 
@@ -37,7 +41,7 @@ src/
 ├── hooks/use-mobile.ts           # useIsMobile (< xl)
 ├── icons/                        # icon components + index.tsx barrel
 ├── i18n/                         # routing.ts, request.ts, navigation.ts, languages.ts
-├── messages/                     # en.json, ar.json, es.json, de.json
+├── messages/                     # en.json, ar.json
 ├── utils/                        # cn, getInitials (barrel: "@/utils")
 └── proxy.ts                      # next-intl middleware
 ```
@@ -63,10 +67,10 @@ src/
 ## i18n (next-intl)
 
 - `Link`, `useRouter`, `usePathname`, `redirect` come from `@/i18n/navigation`, never `next/link` / `next/navigation`. (`notFound` and `useParams` from `next/navigation` are fine.)
-- Locales `en`, `ar`, `es`, `de` are configured in `src/i18n/routing.ts` (`localePrefix: "never"`, so URLs carry no locale).
+- Locales `ar` (default), `en` are configured in `src/i18n/routing.ts` (`localePrefix: "never"`, so URLs carry no locale).
 - Client: `useTranslations("ns")`. Server: `getTranslations("ns")` from `next-intl/server`. Nest keys by feature (`ecommerce.metrics.customers`).
 - Translated today: dashboards (`main/dashboard/*`), headers, sidebar, dropdowns, not-found. Top-level namespaces: `common`, `sidebar`, `header`, `userDropdown`, `notFound`, plus one per dashboard. Other demo pages are still hardcoded English.
-- New user-facing text uses translations. Never leave a hardcoded string in an already-translated area. Add every key to **all four** `src/messages/*.json` files.
+- New user-facing text uses translations. Never leave a hardcoded string in an already-translated area. Add every key to **both** `src/messages/*.json` files.
 - `ar` is RTL (`isRtl(locale)` in `src/i18n/languages.ts`). See the styling rules below.
 
 ## Styling (Tailwind v4)
@@ -77,7 +81,7 @@ src/
   - Type: `font-outfit`, `text-heading-one…six`, `text-title-sm` / `text-title-lg`, plus standard sizes.
   - Shadows: `shadow-theme-xs…xl`, `shadow-focus-ring`, `shadow-tooltip`, `shadow-datepicker`, `shadow-slider-navigation`, `drop-shadow-4xl`.
   - Breakpoints: `2xsm` (375), `xsm` (425), `3xl` (2000) plus defaults. Z-index: `z-1`, `z-9`, `z-99` … `z-999999`.
-  - Exception: chart option objects (`ApexOptions.colors`) take hex values copied from `@theme` (e.g. `#465fff` = brand-500).
+  - Exception: chart option objects (`ApexOptions.colors`) take hex values copied from `@theme` (e.g. `#030957` = brand-500).
 - **Dark mode is class-based** (`.dark`). Every styled element needs its `dark:` variant.
 - **Logical properties only** (RTL). Use `ms/me`, `ps/pe`, `start/end`, `border-s/e`, `rounded-s/e/ss/se/es/ee`, `text-start/end`, never `ml/mr`, `pl/pr`, `left/right`, `border-l/r`, `rounded-l/r`, `text-left/right`.
   - Flip directional glyphs (arrows, chevrons, prev/next) with `rtl:rotate-180` or `rtl:-scale-x-100`.

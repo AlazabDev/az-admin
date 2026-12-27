@@ -43,8 +43,8 @@ export default function NotFound() {
         </Link>
       </div>
       {/* <!-- Footer --> */}
-      <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center text-sm text-gray-500 dark:text-gray-400">
-        &copy; {new Date().getFullYear()} - TailAdmin
+      <p className="absolute bottom-6 inset-s-1/2 -translate-x-1/2 rtl:translate-x-1/2 text-center text-sm text-gray-500 dark:text-gray-400">
+        &copy; {new Date().getFullYear()} - ALAZAB
       </p>
     </div>
   );

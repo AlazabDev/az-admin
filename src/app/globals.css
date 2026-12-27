@@ -6,7 +6,7 @@
 
 @theme {
   --font-*: initial;
-  --font-outfit: Outfit, sans-serif;
+  --font-outfit: Arial, Tahoma, sans-serif;
 
   --breakpoint-*: initial;
   --breakpoint-2xsm: 375px;
@@ -36,22 +36,27 @@
   --text-title-sm: 18px;
   --text-title-sm--line-height: 28px;
 
+  --color-alazab-navy: #030957;
+  --color-alazab-white: #FFFFFF;
+  --color-alazab-surface: #F3F4F6;
+  --color-alazab-muted: #6B7280;
+  --color-alazab-gold: #FFB900;
   --color-current: currentColor;
   --color-transparent: transparent;
   --color-white: #ffffff;
   --color-black: #101828;
 
-  --color-brand-50: rgba(236, 243, 255, 1);
-  --color-brand-100: rgba(221, 233, 255, 1);
-  --color-brand-200: rgba(194, 214, 255, 1);
-  --color-brand-300: rgba(156, 185, 255, 1);
-  --color-brand-400: rgba(117, 146, 255, 1);
-  --color-brand-500: rgba(70, 95, 255, 1);
-  --color-brand-600: rgba(54, 65, 245, 1);
-  --color-brand-700: rgba(42, 49, 216, 1);
-  --color-brand-800: rgba(37, 45, 174, 1);
-  --color-brand-900: rgba(38, 46, 137, 1);
-  --color-brand-950: rgba(22, 25, 80, 1);
+  --color-brand-50: #EFF0FA;
+  --color-brand-100: #DDE0F2;
+  --color-brand-200: #C0C5E8;
+  --color-brand-300: #9BA3D6;
+  --color-brand-400: #727BC0;
+  --color-brand-500: #030957;
+  --color-brand-600: #030747;
+  --color-brand-700: #030638;
+  --color-brand-800: #02042B;
+  --color-brand-900: #02031C;
+  --color-brand-950: #010211;
 
   --shadow-theme-md:
     0px 4px 8px -2px rgba(16, 24, 40, 0.1),
@@ -67,7 +72,7 @@
     0px 20px 24px -4px rgba(16, 24, 40, 0.08),
     0px 8px 8px -4px rgba(16, 24, 40, 0.03);
   --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
-  --shadow-focus-ring: 0px 0px 0px 4px rgba(70, 95, 255, 0.12);
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(3, 9, 87, 0.12);
   --shadow-slider-navigation:
     0px 1px 2px 0px rgba(16, 24, 40, 0.1), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
   --shadow-tooltip:
@@ -123,7 +128,7 @@
   }
 
   body {
-    @apply relative z-1 bg-gray-50 font-outfit font-normal;
+    @apply relative z-1 bg-alazab-surface font-outfit font-normal;
   }
 }
 
@@ -539,14 +544,14 @@ span.flatpickr-weekday,
 .flatpickr-day.selected.nextMonthDay,
 .flatpickr-day.startRange.nextMonthDay,
 .flatpickr-day.endRange.nextMonthDay {
-  background: #465fff;
+  background: #030957;
   @apply border-brand-500! bg-brand-500! hover:border-brand-500! hover:bg-brand-500!;
 }
 
 .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
-  box-shadow: -10px 0 0 #465fff;
+  box-shadow: -10px 0 0 #030957;
 }
 
 [dir="rtl"]
@@ -558,7 +563,7 @@ span.flatpickr-weekday,
 [dir="rtl"]
   .flatpickr-day.endRange.startRange
   + .endRange:not(:nth-child(7n + 1)) {
-  box-shadow: 10px 0 0 #465fff;
+  box-shadow: 10px 0 0 #030957;
 }
 
 .flatpickr-months .flatpickr-prev-month svg,
@@ -826,3 +831,6 @@ pre[class*="language-"].line-numbers {
     min-width: 580px;
   }
 }
+
+/* Arabic typography uses the system Arabic fonts without a runtime font dependency. */
+html[dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }

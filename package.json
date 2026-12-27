@@ -1,12 +1,17 @@
 {
-  "name": "free-nextjs-admin-dashboard",
+  "name": "az-admin",
   "version": "2.5.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:foundation": "node scripts/check-foundation.mjs",
+    "test:auth": "node --experimental-strip-types --test tests/auth.test.mjs",
+    "test:smoke": "node scripts/smoke-auth.mjs",
+    "test:registry": "node --test tests/registry.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

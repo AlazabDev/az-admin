@@ -1,81 +1,48 @@
-import {
-  BoxIcon,
-  CalendarIcon,
-  LayoutGridIcon,
-  ListIcon,
-  PageIcon,
-  PieChartIcon,
-  PluginIcon,
-  TableIcon,
-  UserCircleIcon,
-} from "@/icons";
+import { LayoutGridIcon, UsersIcon, SystemIcon, PluginIcon, BrainIcon, LockIcon, TargetIcon, GearIcon } from "@/icons";
 import type { NavItem } from "./types";
 
 export const navItems: NavItem[] = [
-  {
-    icon: <LayoutGridIcon className="size-6" />,
-    key: "dashboard",
-    subItems: [{ key: "ecommerceHome", path: "/" }],
-  },
-  {
-    icon: <CalendarIcon className="size-6" />,
-    key: "calendar",
-    path: "/calendar",
-  },
-  {
-    icon: <UserCircleIcon className="size-6" />,
-    key: "userProfile",
-    path: "/profile",
-  },
-  {
-    key: "forms",
-    icon: <ListIcon className="size-6" />,
-    subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
-  },
-  {
-    key: "tables",
-    icon: <TableIcon className="size-6" />,
-    subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
-  },
-  {
-    key: "pages",
-    icon: <PageIcon className="size-6" />,
-    subItems: [
-      { key: "blankPage", path: "/blank" },
-      { key: "error404", path: "/error-404" },
-    ],
-  },
+  { key: "dashboard", icon: <LayoutGridIcon className="size-6" />, path: "/" },
+  { key: "identity", icon: <UsersIcon className="size-6" />, subItems: [
+    { key: "users", path: "/users" },
+    { key: "organizations", path: "/organizations" },
+    { key: "roles", path: "/roles" },
+    { key: "permissions", path: "/permissions" },
+    { key: "sessions", path: "/sessions" },
+  ] },
+  { key: "platform", icon: <SystemIcon className="size-6" />, subItems: [
+    { key: "applications", path: "/applications" },
+    { key: "projects", path: "/projects" },
+    { key: "servers", path: "/servers" },
+    { key: "services", path: "/services" },
+    { key: "databases", path: "/databases" },
+    { key: "environments", path: "/environments" },
+    { key: "data-sources", path: "/data-sources" },
+    { key: "domains", path: "/domains" },
+    { key: "storage", path: "/storage" },
+  ] },
+  { key: "integrationsGroup", icon: <PluginIcon className="size-6" />, subItems: [
+    { key: "integrations", path: "/integrations" },
+    { key: "api-gateway", path: "/api-gateway" },
+    { key: "mcp", path: "/mcp" },
+    { key: "webhooks", path: "/webhooks" },
+  ] },
+  { key: "intelligence", icon: <BrainIcon className="size-6" />, subItems: [
+    { key: "agents", path: "/agents" },
+    { key: "models", path: "/models" },
+  ] },
+  { key: "securityGroup", icon: <LockIcon className="size-6" />, subItems: [
+    { key: "secrets", path: "/secrets" },
+  ] },
+  { key: "operations", icon: <TargetIcon className="size-6" />, subItems: [
+    { key: "monitoring", path: "/monitoring" },
+    { key: "notifications", path: "/notifications" },
+    { key: "audit-logs", path: "/audit-logs" },
+  ] },
+  { key: "systemGroup", icon: <GearIcon className="size-6" />, subItems: [
+    { key: "settings", path: "/settings" },
+  ] },
 ];
 
-export const othersItems: NavItem[] = [
-  {
-    icon: <PieChartIcon className="size-6" />,
-    key: "charts",
-    subItems: [
-      { key: "lineChart", path: "/line-chart", pro: false },
-      { key: "barChart", path: "/bar-chart", pro: false },
-    ],
-  },
-  {
-    icon: <BoxIcon className="size-6" />,
-    key: "uiElements",
-    subItems: [
-      { key: "alerts", path: "/alerts" },
-      { key: "avatar", path: "/avatars" },
-      { key: "badge", path: "/badge" },
-      { key: "buttons", path: "/buttons" },
-      { key: "images", path: "/images" },
-      { key: "videos", path: "/videos" },
-    ],
-  },
-  {
-    icon: <PluginIcon className="size-6" />,
-    key: "authentication",
-    subItems: [
-      { key: "signIn", path: "/signin", pro: false },
-      { key: "signUp", path: "/signup", pro: false },
-    ],
-  },
-];
-
+export const othersItems: NavItem[] = [];
 export const supportItems: NavItem[] = [];

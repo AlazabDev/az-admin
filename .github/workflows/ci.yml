@@ -1,0 +1,52 @@
+name: AZ-Admin CI
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run check:foundation
+      - run: npm run test:auth
+      - run: npm run test:registry
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:smoke
+  registry-sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: registry_fixture_only
+          POSTGRES_DB: registry_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d registry_fixture"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: registry_fixture_only
+      PGDATABASE: registry_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -v ON_ERROR_STOP=1 -f tests/sql/registry-fixture.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/*_az_admin_registry.sql
+      - run: psql -v ON_ERROR_STOP=1 -f tests/sql/registry-assertions.sql

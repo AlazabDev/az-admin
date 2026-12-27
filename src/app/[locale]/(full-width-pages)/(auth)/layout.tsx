@@ -14,21 +14,21 @@ export default function AuthLayout({
       <ThemeProvider>
         <div className="relative flex h-screen w-full flex-col justify-center sm:p-0 lg:flex-row dark:bg-gray-900">
           {children}
-          <div className="relative hidden h-full w-full items-center justify-center bg-brand-950 lg:grid lg:w-1/2 dark:bg-white/5">
+          <div className="relative hidden h-full w-full items-center justify-center bg-alazab-navy lg:grid lg:w-1/2 dark:bg-white/5">
             <div className="z-1 flex h-full items-center justify-center">
               <GridShape />
 
               <div className="flex max-w-xs flex-col items-center">
-                <Link href="/" className="mb-4 block">
+                <Link href="/" className="mb-4 block rounded-xl bg-white p-4">
                   <Image
-                    width={231}
-                    height={48}
-                    src="/images/logo/auth-logo.svg"
-                    alt="Logo"
+                    width={144}
+                    height={144}
+                    src="/images/logo/logo.svg"
+                    alt="ALAZAB"
                   />
                 </Link>
                 <p className="text-center text-gray-400 dark:text-white/60">
-                  Free and Open-Source Tailwind CSS Admin Dashboard Template
+                  ALAZAB Central Administration
                 </p>
               </div>
             </div>

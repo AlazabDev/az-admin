@@ -10,7 +10,6 @@ import { useState } from "react";
 import { navItems, othersItems, supportItems } from "./data";
 import AppSidebarHeader from "./sidebar-header";
 import SidebarNavGroup from "./sidebar-nav-group";
-import SidebarWidget from "./sidebar-widget";
 import { MenuType, NavItem } from "./types";
 
 const menuSections: { type: MenuType; labelKey: string; items: NavItem[] }[] = [
@@ -37,7 +36,7 @@ const findMatchingSubmenu = (path: string) => {
   return null;
 };
 
-export default function AppSidebar() {
+export default function AppSidebar({ owner }: { owner: boolean }) {
   const { open, isMobile, isHovered } = useSidebar();
   const pathname = usePathname();
 
@@ -67,7 +66,7 @@ export default function AppSidebar() {
     });
   };
 
-  const activeSections = menuSections.filter(
+  const activeSections = menuSections.map(section => ({ ...section, items: section.items.filter(item => owner || item.key !== "securityGroup") })).filter(
     (section) => section.items.length > 0,
   );
 
@@ -93,7 +92,6 @@ export default function AppSidebar() {
           </div>
         </nav>
 
-        <SidebarWidget />
       </SidebarContent>
     </Sidebar>
   );
