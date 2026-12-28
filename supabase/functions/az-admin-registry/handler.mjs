@@ -1,3 +1,4 @@
+import { integrationCenter } from "./integration-center.mjs";
 // Keep all table names and response/write fields fixed; no arbitrary PostgREST proxy.
 const specs = {
   applications: { table: "sso_apps", read: "id,slug,name_ar,name_en,base_url,is_active,updated_at", write: [] },
@@ -64,6 +65,7 @@ export function createHandler({ projectUrl, publishableKey, serviceKey, transpor
       if(Number(req.headers.get("content-length")||0)>16000) return json(413,{error:"invalid"});
       const raw=await req.text(); if(raw.length>16000) return json(413,{error:"invalid"});
       let body; try {body=JSON.parse(raw)} catch{return json(400,{error:"invalid"})}
+      if(object(body)&&body.resource==="integration-center")return await integrationCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json});
       if(!object(body)||typeof body.resource!=="string"||!Object.hasOwn(specs,body.resource)) return json(400,{error:"invalid"});
       const {resource,action}=body; const spec=specs[resource];
       const headers={apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"};
@@ -95,3 +97,4 @@ export function createHandler({ projectUrl, publishableKey, serviceKey, transpor
     } catch {return json(503,{error:"unavailable"});}
   };
 }
+
