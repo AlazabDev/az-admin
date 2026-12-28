@@ -9,6 +9,6 @@ export async function getAIInventory():Promise<{status:200;data:AIInventory}|{st
   if(!canAccessSection(session.identity,"agents"))return {status:403,data:{error:"forbidden"}};
   const result=await registryRequest({resource:"ai-center",action:"list"});
   const d=result.data as AIInventory;
-  if(result.status!==200||!Array.isArray(d?.agents)||!Array.isArray(d.models)||!Array.isArray(d.sources)||!Array.isArray(d.settings)||!Array.isArray(d.links)||!d.relations)return {status:503,data:{error:"unavailable"}};
+  if(result.status!==200||!Array.isArray(d?.agents)||!Array.isArray(d.models)||!Array.isArray(d.sources)||!Array.isArray(d.settings)||!Array.isArray(d.agentReferences)||!Array.isArray(d.links)||!d.relations)return {status:503,data:{error:"unavailable"}};
   return {status:200,data:{...d,canManage:session.identity.owner}};
 }

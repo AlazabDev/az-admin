@@ -35,15 +35,15 @@ function setup(roles=["platform_admin"],rpcStatus=200){
    if(url.includes("elevenlabs"))return Response.json({agents:[validAgent],has_more:false});
    if(url.includes("ollama"))return Response.json({models:[{name:"model:4b",size:100}]});
    if(url.includes("/rpc/"))return Response.json(rpcStatus===409?{code:"40001"}:{},{status:rpcStatus});
-   if(url.includes("/azabot_agents?"))return Response.json([{id:uid,name:"Fixture",provider:"azure",deployment:"gpt-fixture",is_active:true,system_prompt:"private",tools:["private"]}]);
-   if(url.includes("/ai_settings?"))return Response.json([{id:1,provider:"azure",core_model:"gpt-fixture",enabled:true,system_prompt:"private",endpoint:"private",openai_secret_name:"private"}]);
+   if(url.includes("/azabot_agents?"))return Response.json([{id:uid,name:"Fixture",provider:"azure",agent_name:"fixture-agent",deployment:"gpt-fixture",is_active:true,system_prompt:"private",tools:["private"]}]);
+   if(url.includes("/ai_settings?"))return Response.json([{id:1,provider:"azure",core_model:"gpt-fixture",default_agent:"fixture-agent",core_agent:"fixture-agent",auth_agent:"another-fixture",enabled:true,system_prompt:"private",endpoint:"private",openai_secret_name:"private"}]);
    return Response.json([]);
  }});
  return {calls,send:(body,token="a.b.c")=>handler(new Request("https://fixture.invalid",{method:"POST",headers:{authorization:"Bearer "+token},body:JSON.stringify({resource:"ai-center",...body})}))};
 }
 const fields={application_id:null,system_id:null,environment_id:null,project_id:null,model_source:"ollama",model_id:"model:4b"};
 test("verified admin reads only approved columns; configured vs installed distinguished",async()=>{
- const {send,calls}=setup();const r=await send({action:"list"});assert.equal(r.status,200);const d=await r.json();assert.equal(d.canManage,false);assert.equal(d.agents.length,2);assert.equal(d.models.length,2);assert.ok(d.models.some(m=>m.evidence==="configured"));assert.ok(d.models.some(m=>m.evidence==="installed"));assert.doesNotMatch(JSON.stringify(d),/private|secret-fixture|fixture-key/);assert.ok(calls.every(c=>!c.url.includes("system_prompt")&&!c.url.includes("secret_name")));
+ const {send,calls}=setup();const r=await send({action:"list"});assert.equal(r.status,200);const d=await r.json();assert.equal(d.canManage,false);assert.equal(d.agents.length,2);assert.equal(d.models.length,2);assert.equal(d.agentReferences.length,2);assert.equal(d.agentReferences.find(a=>a.id==="fixture-agent").registered,true);assert.equal(d.agentReferences.find(a=>a.id==="another-fixture").registered,false);assert.ok(d.models.some(m=>m.evidence==="configured"));assert.ok(d.models.some(m=>m.evidence==="installed"));assert.doesNotMatch(JSON.stringify(d),/private|secret-fixture|fixture-key/);assert.ok(calls.every(c=>!c.url.includes("system_prompt")&&!c.url.includes("secret_name")));
 });
 test("unauthorized or non-owner save rejected before provider reads",async()=>{
  const a=setup(["user"]);assert.equal((await a.send({action:"list"})).status,403);assert.equal(a.calls.length,1);

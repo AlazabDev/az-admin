@@ -29,7 +29,7 @@ export async function readEleven(slot,env,transport=fetch){
     const seen=new Set(),items=[];
     for(const a of body.agents.slice(0,100)){
       if(!safeId(a?.agent_id)||!safeText(a.name)||typeof a.archived!=="boolean"||seen.has(a.agent_id))continue;
-      seen.add(a.agent_id);items.push({source:id,id:a.agent_id,name:a.name,provider:"elevenlabs",deployment:null,active:!a.archived,version:null,voiceId:safeId(a.voice_id)?a.voice_id:null});
+      seen.add(a.agent_id);items.push({source:id,id:a.agent_id,name:a.name,provider:"elevenlabs",providerAgentId:a.agent_id,deployment:null,active:!a.archived,version:null,voiceId:safeId(a.voice_id)?a.voice_id:null});
     }
     const partial=body.has_more||items.length!==body.agents.length;
     return finish(id,label,partial?"partial":"available",status,items,body.has_more||body.agents.length>100);
