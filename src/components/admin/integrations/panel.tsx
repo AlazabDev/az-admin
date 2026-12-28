@@ -76,12 +76,12 @@ export default function IntegrationPanel({section,initial}:{section:IntegrationS
       {!inventory.events.length&&<p>{t("empty")}</p>}
       {inventory.events.map(event=><p key={event.id} className="border-b border-gray-200 py-2 text-sm dark:border-gray-800">{event.source} · {event.created_at?fmt(event.created_at):"—"}</p>)}
     </Card>}
-    {section==="secrets"&&data&&<Card><h2 className="font-semibold">{t("secretRefs")}</h2><p className="text-sm">{t("secretHint")}</p>
+    {section==="secrets"&&data&&<Card><h2 className="font-semibold">{t("secretRefs")}</h2><p className="text-sm">{t("secretHint")}</p>{!data.secretReferences.length&&<p className="text-sm text-amber-700 dark:text-amber-300">{t("registryUnavailable")}</p>}
       {data.secretReferences.map(ref=><div key={ref.target} className="flex flex-wrap justify-between gap-2 border-t border-gray-200 pt-3 dark:border-gray-800"><code className="break-all text-xs">{ref.reference}</code>{pill(ref.configured?"reachable":"not_configured")}</div>)}
       <a href="https://env.alazab.com" target="_blank" rel="noreferrer" className="text-brand-500 dark:text-brand-300">{t("openVault")}</a>
     </Card>}
     {editing&&inventory?.available&&data?.canManage&&<Card><SettingsForm key={editing} target={editing} inventory={inventory} onSaved={refresh} onClose={()=>setEditing(null)}/></Card>}
-    {section!=="webhooks"&&inventory&&<Card><h2 className="font-semibold">{t("history")}</h2><p className="text-xs text-gray-500 dark:text-gray-400">{t("historyHint")}</p>
+    {section!=="webhooks"&&inventory&&<Card><h2 className="font-semibold">{t("history")}</h2><p className="text-xs text-gray-500 dark:text-gray-400">{t("historyHint")}</p>{!data?.historySaved&&<p className="text-sm text-amber-700 dark:text-amber-300">{t("historyUnavailable")}</p>}
       {inventory.history.filter(r=>section==="integrations"||section==="secrets"||(section==="mcp"?r.target_id.endsWith("mcp")||r.target_id==="mcp-gateway":["n8n","elevenlabs"].includes(r.target_id))).slice(0,20).map((r,i)=><div key={r.target_id+r.checked_at+i} className="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-2 text-sm dark:border-gray-800"><span>{r.target_id}</span>{pill(r.state)}<span>HTTP {r.http_status??"—"} · {r.duration_ms} ms · {fmt(r.checked_at)}</span></div>)}
     </Card>}
   </div>;

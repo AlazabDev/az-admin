@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { probe,targets,checkIntegrations,secretReferences } from "../src/server/integrations/probes.ts";
+import { probe,targets,checkIntegrations,secretReferences } from "../supabase/functions/az-admin-registry/integration-probes.ts";
 import { createHandler } from "../supabase/functions/az-admin-registry/handler.mjs";
 const target=id=>targets.find(t=>t.id===id);
 const uuid="00000000-0000-4000-8000-000000000001";
@@ -65,4 +65,24 @@ test("ElevenLabs read-only verification, absent key no call, only owner section 
  const rows=await checkIntegrations("integrations",{},async()=>new Response("",{status:401}));
  assert.ok(rows.every(r=>r.id!=="infisical"));
  assert.doesNotMatch(JSON.stringify(secretReferences({AZ_INTEGRATION_MCP_TOKEN:"fixture-token"})),/fixture-token/);
+});
+test("only Edge observations enter durable history; client forged fields ignored",async()=>{
+ const calls=[];
+ const handler=createHandler({projectUrl:"https://fixture.invalid",publishableKey:"fixture-public",serviceKey:"fixture-secret",transport:async(url,options)=>{
+   calls.push({url,options});
+   if(url.includes("portal-jwt"))return Response.json(identity(["platform_admin"]));
+   if(url==="https://n8n.alazab.com/healthz/readiness")return Response.json({status:"ok",secret:"private"});
+   if(url.includes("az_admin_integration_checks")&&options.method==="POST")return new Response(null,{status:201});
+   if(url.includes("az_admin_integration_checks"))return Response.json([{target_id:"n8n",state:"healthy",http_status:200,duration_ms:1,checked_at:"2026-12-28T00:00:00Z",payload:"private"}]);
+   throw Error("unexpected");
+ }});
+ const request=new Request("https://fixture.invalid",{method:"POST",headers:{authorization:"Bearer a.b.c"},body:JSON.stringify({resource:"integration-center",action:"check",section:"api-gateway",state:"forged",url:"https://private.invalid",secret:"private"})});
+ const response=await handler(request);assert.equal(response.status,200);const data=await response.json();assert.equal(data.historySaved,true);assert.equal(data.checks[0].state,"healthy");
+ const inserted=JSON.parse(calls.find(c=>c.url.includes("az_admin_integration_checks")&&c.options.method==="POST").options.body);
+ assert.equal(inserted.find(r=>r.target_id==="n8n").state,"healthy");assert.equal(inserted.find(r=>r.target_id==="elevenlabs").state,"not_configured");assert.doesNotMatch(JSON.stringify(inserted),/private|forged/);
+ assert.doesNotMatch(JSON.stringify(data),/private|forged/);
+});
+test("ordinary admins cannot check secret store or read reference names",async()=>{
+ const {calls,send}=setup();
+ assert.equal((await send({action:"check",section:"secrets"})).status,403);assert.equal(calls.length,1);
 });

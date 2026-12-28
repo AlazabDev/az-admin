@@ -43,3 +43,18 @@ end;
 $$;
 revoke all on function public.az_admin_integration_save(text,uuid,uuid,uuid,uuid,uuid,timestamptz) from public,anon,authenticated;
 grant execute on function public.az_admin_integration_save(text,uuid,uuid,uuid,uuid,uuid,timestamptz) to service_role;
+
+-- Only verified Edge probes may append observations. Never store results supplied by clients.
+create table public.az_admin_integration_checks (
+  id bigint generated always as identity primary key,
+  target_id text not null check (target_id in ('n8n','elevenlabs','mcp-gateway','wai-mcp','infisical')),
+  state text not null check (state in ('healthy','reachable','access_required','not_configured','unavailable','rate_limited','redirected','invalid_response')),
+  http_status integer check (http_status between 100 and 599),
+  duration_ms integer not null check (duration_ms >= 0),
+  checked_at timestamptz not null
+);
+create index az_admin_integration_checks_target_time on public.az_admin_integration_checks(target_id,checked_at desc);
+alter table public.az_admin_integration_checks enable row level security;
+revoke all on public.az_admin_integration_checks from public,anon,authenticated;
+grant select,insert on public.az_admin_integration_checks to service_role;
+grant usage,select on sequence public.az_admin_integration_checks_id_seq to service_role;

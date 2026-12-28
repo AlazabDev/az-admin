@@ -1,3 +1,4 @@
+import { checkIntegrations,secretReferences } from "./integration-probes.ts";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const fixed=["n8n","elevenlabs","mcp-gateway","wai-mcp","infisical"];
 const relationFields=["application_id","system_id","environment_id","project_id","owner_id"];
@@ -13,7 +14,40 @@ const specs={
   environment_id:["environments","id,name","id.asc"],
   project_id:["projects","id,name","id.asc"],
 };
-export async function integrationCenter({body,identity,request,headers,base,json}){
+const cache=new Map();
+const sections=["integrations","api-gateway","mcp","webhooks","secrets"];
+function relevant(section){
+  return section==="secrets"?["infisical"]:section==="mcp"?["mcp-gateway","wai-mcp"]:section==="api-gateway"?["n8n","elevenlabs"]:section==="webhooks"?[]:["n8n","elevenlabs","mcp-gateway","wai-mcp"];
+}
+export async function integrationCenter({body,identity,request,headers,base,json,env,transport}){
+  if(body.action==="check"){
+    if(!sections.includes(body.section))return json(400,{error:"invalid"});
+    if(body.section==="secrets"&&!identity.owner)return json(403,{error:"forbidden"});
+    const ids=relevant(body.section);
+    if(!ids.length)return json(200,{checks:[],history:[],historySaved:true,secretReferences:[]});
+    // The probe and durable append run only inside the verified service-role Edge runtime.
+    // No client-supplied state, endpoint, credentials or log payload can reach the insert.
+    const existing=cache.get(body.section);
+    let promise=existing&&existing.until>Date.now()?existing.promise:null;
+    if(!promise){
+      promise=(async()=>{
+        const checks=await checkIntegrations(body.section,env,transport);
+        const rows=checks.map(c=>({target_id:c.id,state:c.state,http_status:c.httpStatus,duration_ms:c.durationMs,checked_at:c.checkedAt}));
+        let historySaved=false;
+        try{const saved=await request(base+"az_admin_integration_checks",{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify(rows)});historySaved=saved.ok;await saved.body?.cancel();}catch{/* report failure, do not invent records */}
+        return {checks,historySaved};
+      })();
+      cache.set(body.section,{until:Date.now()+30000,promise});
+    }
+    const result=await promise;
+    let history=[],historyAvailable=false;
+    try{
+      const params=new URLSearchParams({select:"target_id,state,http_status,duration_ms,checked_at",target_id:"in.("+ids.join(",")+")",order:"checked_at.desc,id.desc",limit:"100"});
+      const response=await request(base+"az_admin_integration_checks?"+params,{headers});
+      if(response.ok){const rows=await response.json();if(Array.isArray(rows)){historyAvailable=true;history=rows.filter(r=>ids.includes(r.target_id)).map(r=>({target_id:r.target_id,state:r.state,http_status:r.http_status,duration_ms:r.duration_ms,checked_at:r.checked_at}));}}
+    }catch{/* distinguish missing durable history */}
+    return json(200,{...result,historySaved:result.historySaved&&historyAvailable,history,secretReferences:body.section==="secrets"?secretReferences(env):[]});
+  }
   if(body.action==="list"){
     const data={},relations={};let hasMore=false;
     const results=await Promise.all(Object.entries(specs).map(async ([key,[table,select,order]])=>{

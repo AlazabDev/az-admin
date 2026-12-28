@@ -20,8 +20,18 @@ begin
     raise exception 'unknown webhook succeeded';
   exception when no_data_found then null; end;
 end $$;
+insert into public.az_admin_integration_checks(target_id,state,http_status,duration_ms,checked_at)
+values('n8n','healthy',200,1,clock_timestamp());
+do $$ begin
+  if not exists(select 1 from public.az_admin_integration_checks where target_id='n8n') then raise exception 'missing check'; end if;
+  begin
+    insert into public.az_admin_integration_checks(target_id,state,duration_ms,checked_at)
+    values('arbitrary-url','healthy',1,clock_timestamp());
+    raise exception 'invalid target accepted';
+  exception when check_violation then null; end;
+end $$;
 reset role;
 do $$ begin
-  if has_table_privilege('authenticated','public.az_admin_integration_settings','SELECT') or has_function_privilege('anon','public.az_admin_integration_save(text,uuid,uuid,uuid,uuid,uuid,timestamptz)','EXECUTE') then raise exception 'public access'; end if;
+  if has_table_privilege('authenticated','public.az_admin_integration_checks','SELECT') or has_table_privilege('anon','public.az_admin_integration_checks','INSERT') or has_table_privilege('authenticated','public.az_admin_integration_settings','SELECT') or has_function_privilege('anon','public.az_admin_integration_save(text,uuid,uuid,uuid,uuid,uuid,timestamptz)','EXECUTE') then raise exception 'public access'; end if;
 end $$;
 rollback;
