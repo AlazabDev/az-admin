@@ -7,6 +7,7 @@ export const adminSections = [
   "sessions",
   "applications",
   "projects",
+  "infrastructure",
   "servers",
   "services",
   "databases",

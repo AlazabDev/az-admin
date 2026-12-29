@@ -11,7 +11,11 @@
     "check:foundation": "node scripts/check-foundation.mjs",
     "test:auth": "node --experimental-strip-types --test tests/auth.test.mjs",
     "test:smoke": "node scripts/smoke-auth.mjs",
-    "test:registry": "node --test tests/registry.test.mjs"
+    "test:registry": "node --experimental-strip-types --test tests/registry.test.mjs",
+    "test:infrastructure": "node --experimental-strip-types --test tests/infrastructure.test.mjs",
+    "test:integrations": "node --experimental-strip-types --test tests/integrations.test.mjs",
+    "test:ai": "node --experimental-strip-types --test tests/ai.test.mjs",
+    "test:monitoring": "node --experimental-strip-types --test tests/monitoring.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -64,3 +68,4 @@
     "css-select": "^7.0.0"
   }
 }
+

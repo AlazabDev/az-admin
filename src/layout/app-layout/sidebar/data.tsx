@@ -13,6 +13,7 @@ export const navItems: NavItem[] = [
   { key: "platform", icon: <SystemIcon className="size-6" />, subItems: [
     { key: "applications", path: "/applications" },
     { key: "projects", path: "/projects" },
+    { key: "infrastructure", path: "/infrastructure" },
     { key: "servers", path: "/servers" },
     { key: "services", path: "/services" },
     { key: "databases", path: "/databases" },

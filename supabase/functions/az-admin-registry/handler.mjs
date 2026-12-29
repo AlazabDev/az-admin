@@ -1,3 +1,7 @@
+import { createMonitoringCenter } from "./monitoring-center.mjs";
+import { aiCenter } from "./ai-center.mjs";
+import { createProviderInventory } from "./ai-providers.mjs";
+import { integrationCenter } from "./integration-center.mjs";
 // Keep all table names and response/write fields fixed; no arbitrary PostgREST proxy.
 const specs = {
   applications: { table: "sso_apps", read: "id,slug,name_ar,name_en,base_url,is_active,updated_at", write: [] },
@@ -48,7 +52,9 @@ export function validateFields(resource, fields, creating) {
   if (creating && (!out.name || (resource==="servers" && (!out.provider || !out.source_ref)) || (resource==="projects" && !out.slug))) return null;
   return out;
 }
-export function createHandler({ projectUrl, publishableKey, serviceKey, transport = fetch }) {
+export function createHandler({ projectUrl, publishableKey, serviceKey, transport = fetch, integrationEnv = {}, aiEnv = {} }) {
+  const providerInventory=createProviderInventory(aiEnv,transport);
+  const monitoringCenter=createMonitoringCenter();
   const request = (url,options) => transport(url,{ ...options,redirect:"error",signal:AbortSignal.timeout(8000) });
   return async function handler(req) {
     if (req.method!=="POST") return json(405,{error:"method"});
@@ -64,6 +70,9 @@ export function createHandler({ projectUrl, publishableKey, serviceKey, transpor
       if(Number(req.headers.get("content-length")||0)>16000) return json(413,{error:"invalid"});
       const raw=await req.text(); if(raw.length>16000) return json(413,{error:"invalid"});
       let body; try {body=JSON.parse(raw)} catch{return json(400,{error:"invalid"})}
+      if(object(body)&&body.resource==="monitoring-center")return await monitoringCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,env:integrationEnv,transport});
+      if(object(body)&&body.resource==="ai-center")return await aiCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,providerInventory});
+      if(object(body)&&body.resource==="integration-center")return await integrationCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,env:integrationEnv,transport});
       if(!object(body)||typeof body.resource!=="string"||!Object.hasOwn(specs,body.resource)) return json(400,{error:"invalid"});
       const {resource,action}=body; const spec=specs[resource];
       const headers={apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"};
@@ -95,3 +104,4 @@ export function createHandler({ projectUrl, publishableKey, serviceKey, transpor
     } catch {return json(503,{error:"unavailable"});}
   };
 }
+
