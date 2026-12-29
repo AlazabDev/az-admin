@@ -1,3 +1,4 @@
+import { operationsCenter } from "./operations-center.mjs";
 import { createMonitoringCenter } from "./monitoring-center.mjs";
 import { aiCenter } from "./ai-center.mjs";
 import { createProviderInventory } from "./ai-providers.mjs";
@@ -52,12 +53,32 @@ export function validateFields(resource, fields, creating) {
   if (creating && (!out.name || (resource==="servers" && (!out.provider || !out.source_ref)) || (resource==="projects" && !out.slug))) return null;
   return out;
 }
-export function createHandler({ projectUrl, publishableKey, serviceKey, transport = fetch, integrationEnv = {}, aiEnv = {} }) {
+// Dedicated machine credential grants only the fixed monitoring write (never registry reads).
+export async function validSchedulerKey(supplied,expected){
+ if(typeof supplied!=="string"||typeof expected!=="string"||!/^[a-f0-9]{64}$/.test(expected)||!/^[a-f0-9]{64}$/.test(supplied))return false;
+ const encoder=new TextEncoder();
+ const [a,b]=await Promise.all([crypto.subtle.digest("SHA-256",encoder.encode(supplied)),crypto.subtle.digest("SHA-256",encoder.encode(expected))]);
+ const x=new Uint8Array(a),y=new Uint8Array(b);let diff=0;
+ for(let i=0;i<x.length;i++)diff|=x[i]^y[i];
+ return diff===0;
+}
+export function createHandler({ projectUrl, publishableKey, serviceKey, transport = fetch, integrationEnv = {}, aiEnv = {}, schedulerKey }) {
   const providerInventory=createProviderInventory(aiEnv,transport);
   const monitoringCenter=createMonitoringCenter();
   const request = (url,options) => transport(url,{ ...options,redirect:"error",signal:AbortSignal.timeout(8000) });
   return async function handler(req) {
     if (req.method!=="POST") return json(405,{error:"method"});
+    if(req.headers.has("x-az-monitor-key")){
+      if(!await validSchedulerKey(req.headers.get("x-az-monitor-key"),schedulerKey))return json(403,{error:"forbidden"});
+      if(!projectUrl||!serviceKey)return json(503,{error:"unavailable"});
+      try{
+        if(Number(req.headers.get("content-length")||0)>256)return json(413,{error:"invalid"});
+        const raw=await req.text();if(raw.length>256)return json(413,{error:"invalid"});
+        const body=JSON.parse(raw);
+        if(!object(body)||body.resource!=="monitoring-center"||body.action!=="scheduled-check"||Object.keys(body).length!==2)return json(403,{error:"forbidden"});
+        return await monitoringCenter({body,identity:{owner:false,machine:true},request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,env:integrationEnv,transport});
+      }catch{return json(400,{error:"invalid"});}
+    }
     const token = req.headers.get("authorization")?.match(/^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/)?.[1];
     if (!token || token.length>3500) return json(401,{error:"unauthorized"});
     if (!projectUrl || !publishableKey || !serviceKey) return json(503,{error:"unavailable"});
@@ -70,6 +91,7 @@ export function createHandler({ projectUrl, publishableKey, serviceKey, transpor
       if(Number(req.headers.get("content-length")||0)>16000) return json(413,{error:"invalid"});
       const raw=await req.text(); if(raw.length>16000) return json(413,{error:"invalid"});
       let body; try {body=JSON.parse(raw)} catch{return json(400,{error:"invalid"})}
+      if(object(body)&&body.resource==="operations-center")return await operationsCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json});
       if(object(body)&&body.resource==="monitoring-center")return await monitoringCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,env:integrationEnv,transport});
       if(object(body)&&body.resource==="ai-center")return await aiCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,providerInventory});
       if(object(body)&&body.resource==="integration-center")return await integrationCenter({body,identity,request,headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json"},base:projectUrl+"/rest/v1/",json,env:integrationEnv,transport});

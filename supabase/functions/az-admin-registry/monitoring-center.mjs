@@ -1,7 +1,7 @@
-import {checkServices,serviceTargets} from "../../../src/features/infrastructure/contract.ts";
+import {checkServices,serviceTargets} from "../_shared/infrastructure.ts";
 import {probe,targets} from "./integration-probes.ts";
 const extra=targets.filter(t=>["elevenlabs","mcp-gateway","wai-mcp"].includes(t.id));
-const monitored=[...serviceTargets,...extra].map(t=>({id:t.id,name:t.name,url:t.url}));
+export const monitored=[...serviceTargets,...extra].map(t=>({id:t.id,name:t.name,url:t.url}));
 const checkFields="id,target_id,state,http_status,duration_ms,checked_at";
 const incidentFields="id,target_id,initial_state,last_state,opened_at,last_seen_at,closed_at,observations";
 export async function gatherChecks(env,transport){
@@ -11,8 +11,9 @@ export async function gatherChecks(env,transport){
 export function createMonitoringCenter(){
   let pending=null,until=0;
   return async function monitoringCenter({body,identity,request,headers,base,json,env,transport}){
-    if(!["list","check"].includes(body.action)||Object.keys(body).some(k=>!["resource","action"].includes(k)))return json(400,{error:"invalid"});
+    if(!["list","check","scheduled-check"].includes(body.action)||Object.keys(body).some(k=>!["resource","action"].includes(k)))return json(400,{error:"invalid"});
     if(body.action==="check"&&!identity.owner)return json(403,{error:"forbidden"});
+    if(body.action==="scheduled-check"&&!identity.machine)return json(403,{error:"forbidden"});
     const read=async(table,select,order,limit=100,filter={})=>{
       try{
         const response=await request(base+table+"?"+new URLSearchParams({select,order,limit:String(limit+1),...filter}),{headers});
@@ -22,7 +23,7 @@ export function createMonitoringCenter(){
         return {available:true,rows:rows.slice(0,limit).map(row=>Object.fromEntries(select.split(",").map(k=>[k,row[k]??null]))),hasMore:rows.length>limit};
       }catch{return {available:false,rows:[],hasMore:false};}
     };
-    if(body.action==="check"){
+    if(body.action==="check"||body.action==="scheduled-check"){
       if(!pending||Date.now()>=until){
         until=Date.now()+60000;
         pending=(async()=>{
@@ -33,6 +34,7 @@ export function createMonitoringCenter(){
         })();
       }
       try{await pending;}catch{pending=null;return json(503,{error:"unavailable"});}
+      if(body.action==="scheduled-check")return json(200,{ok:true});
     }
     const [latest,history,open,closed,audit,webhooks]=await Promise.all([
       Promise.all(monitored.map(t=>read("az_admin_monitor_checks",checkFields,"checked_at.desc,id.desc",1,{target_id:"eq."+t.id}))),

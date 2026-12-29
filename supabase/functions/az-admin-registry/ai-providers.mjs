@@ -38,6 +38,9 @@ export async function readEleven(slot,env,transport=fetch){
 export async function readOllama(env,transport=fetch){
   const id="ollama",label="Ollama",key=env.AZ_AI_OLLAMA_BASIC_AUTH;let status=null;
   const headers={Accept:"application/json"};
+  const bearer=env.AZ_AI_OLLAMA_BEARER_TOKEN;
+  if(bearer&&key)return finish(id,label,"not_configured",null,[]);
+  if(bearer){if(!safeKey(bearer))return finish(id,label,"not_configured",null,[]);headers.Authorization="Bearer "+bearer;}
   if(key){if(!safeKey(key)||!(/^[A-Za-z0-9+/]+={0,2}$/.test(key)))return finish(id,label,"not_configured",null,[]);headers.Authorization="Basic "+key;}
   try{
     const res=await transport("https://ollama.alazab.com/api/tags",{method:"GET",headers,redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(7000)});

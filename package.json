@@ -15,7 +15,8 @@
     "test:infrastructure": "node --experimental-strip-types --test tests/infrastructure.test.mjs",
     "test:integrations": "node --experimental-strip-types --test tests/integrations.test.mjs",
     "test:ai": "node --experimental-strip-types --test tests/ai.test.mjs",
-    "test:monitoring": "node --experimental-strip-types --test tests/monitoring.test.mjs"
+    "test:monitoring": "node --experimental-strip-types --test tests/monitoring.test.mjs",
+    "test:operations": "node --experimental-strip-types --test tests/operations.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -68,4 +69,3 @@
     "css-select": "^7.0.0"
   }
 }
-

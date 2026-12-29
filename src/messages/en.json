@@ -1226,7 +1226,7 @@
     "audit": "Audit log",
     "unavailable": "Source unavailable",
     "snapshot": "Snapshot read at",
-    "manual": "Manual checks; no approved scheduler",
+    "manual": "Manual checks available; scheduler requires approved configuration",
     "targets": "Configured targets",
     "healthyNow": "Recently verified healthy",
     "attentionNow": "Needs attention (recent)",
@@ -1257,6 +1257,32 @@
       "not_configured": "Not configured",
       "redirected": "Redirected",
       "unknown": "Unknown"
-    }
+    },
+    "reachableNow": "Reachable only (recent)"
+  },
+  "operations": {
+    "snapshot": "Snapshot read at",
+    "profiles": "Registered identity profiles",
+    "unavailable": "Source unavailable",
+    "unknown": "Unknown",
+    "active": "Registered active",
+    "inactive": "Registered inactive",
+    "partial": "Latest page (100 records); not exhaustive",
+    "empty": "No registered records",
+    "openIncidents": "Open incidents",
+    "organizationsIntro": "Branches grouped by their recorded company reference. This is not a verified legal-entity directory; company names and ownership have not been established.",
+    "domainsIntro": "Hostnames derived from registered SSO applications only; registration does not verify DNS, TLS, expiry or ownership.",
+    "storageIntro": "Registered storage endpoints and object records; not a live capacity or connectivity check.",
+    "settingsIntro": "Central application configuration (read-only). Changes to identity and SSO remain in AZ-Auth; secret values are never displayed.",
+    "companyReference": "Company reference",
+    "unlinked": "Unlinked branches",
+    "applications": "Application registry",
+    "registeredObjects": "Registered storage objects",
+    "appStatus": "SSO status",
+    "baseUrl": "Base URL",
+    "callback": "Callback",
+    "sessions": "Sessions",
+    "monitoring": "Monitoring",
+    "secrets": "Secret references"
   }
 }
