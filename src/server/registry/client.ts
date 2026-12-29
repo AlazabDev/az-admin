@@ -11,7 +11,7 @@ export async function registryRequest(body:Record<string,unknown>):Promise<{stat
   const key=process.env.AZ_AUTH_PUBLISHABLE_KEY;
   if(!token||!key)return {status:503,data:{error:"unavailable"}};
   try{
-    const result=await fetch(AUTH_PROJECT_URL+"/functions/v1/az-admin-registry",{method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(15000),headers:{apikey:key,Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const result=await fetch(AUTH_PROJECT_URL+"/functions/v1/az-admin-registry",{method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(body.resource==="monitoring-center"?35000:15000),headers:{apikey:key,Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
     if(![200,400,401,403,404,409,413].includes(result.status))return {status:503,data:{error:"unavailable"}};
     const data=await result.json();
     if(result.status===404 && data?.error!=="missing")return {status:503,data:{error:"unavailable"}};
@@ -25,3 +25,4 @@ export async function listRegistry(resource:RegistryResource):Promise<RegistryRe
   if(!Array.isArray(data?.rows)||typeof data.source!=="string"||typeof data.hasMore!=="boolean"||typeof data.canWrite!=="boolean")return {ok:false,error:"unavailable"};
   return {ok:true,data};
 }
+

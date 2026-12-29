@@ -1215,5 +1215,48 @@
       "unavailable": "غير متاح",
       "invalid_response": "استجابة غير صالحة"
     }
+  },
+  "monitoringCenter": {
+    "intro": "المراقبة من فحوص فعلية وسجلات مركزية؛ حالة الوصول لا تثبت سلامة الخدمة.",
+    "refresh": "تحديث العرض",
+    "loading": "جارٍ التحميل",
+    "check": "إجراء فحص الآن",
+    "monitoring": "المراقبة",
+    "notifications": "التنبيهات",
+    "audit": "سجل التدقيق",
+    "unavailable": "المصدر غير متاح",
+    "snapshot": "وقت قراءة السجل",
+    "manual": "الفحص يدوي؛ لا يوجد تشغيل دوري معتمد",
+    "targets": "الأهداف المحددة",
+    "healthyNow": "سلامة مثبتة حديثًا",
+    "attentionNow": "تحتاج متابعة (فحص حديث)",
+    "unknownNow": "بلا فحص حديث",
+    "lastSeen": "آخر رصد",
+    "stale": "القياس قديم؛ الحالة الحالية غير مؤكدة",
+    "never": "لم يسجل فحص بعد",
+    "history": "سجل الفحوص الأخيرة",
+    "empty": "لا توجد سجلات مطابقة",
+    "partial": "أحدث 100 سجل فقط",
+    "available": "المصدر متاح",
+    "initialState": "الحالة الأولى",
+    "observations": "عدد مرات الرصد",
+    "opened": "بداية التنبيه",
+    "recovered": "تعافٍ مرصود",
+    "open": "تنبيهات مفتوحة",
+    "closed": "تنبيهات أغلقت بالتعافي",
+    "webhooks": "سجل تشغيل Webhooks",
+    "processed": "المعالجة",
+    "state": {
+      "healthy": "سليم",
+      "reachable": "متاح للاتصال فقط",
+      "degraded": "متدهور",
+      "access_required": "يتطلب مصادقة",
+      "unavailable": "تعذر الاتصال/استجابة فاشلة",
+      "invalid_response": "استجابة غير مطابقة",
+      "rate_limited": "حد الطلبات",
+      "not_configured": "غير مهيأ",
+      "redirected": "إعادة توجيه",
+      "unknown": "غير معروف"
+    }
   }
 }

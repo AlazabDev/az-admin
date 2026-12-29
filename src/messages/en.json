@@ -1215,5 +1215,48 @@
       "unavailable": "Unavailable",
       "invalid_response": "Invalid response"
     }
+  },
+  "monitoringCenter": {
+    "intro": "Monitoring from actual probes and central records; reachability does not prove service health.",
+    "refresh": "Refresh",
+    "loading": "Loading",
+    "check": "Run checks now",
+    "monitoring": "Monitoring",
+    "notifications": "Alerts",
+    "audit": "Audit log",
+    "unavailable": "Source unavailable",
+    "snapshot": "Snapshot read at",
+    "manual": "Manual checks; no approved scheduler",
+    "targets": "Configured targets",
+    "healthyNow": "Recently verified healthy",
+    "attentionNow": "Needs attention (recent)",
+    "unknownNow": "No recent check",
+    "lastSeen": "Last observed",
+    "stale": "Stale observation; current state unknown",
+    "never": "No check recorded yet",
+    "history": "Recent check history",
+    "empty": "No matching records",
+    "partial": "Latest 100 records only",
+    "available": "Source available",
+    "initialState": "Initial state",
+    "observations": "Observations",
+    "opened": "Opened",
+    "recovered": "Observed recovery",
+    "open": "Open alerts",
+    "closed": "Recovered alerts",
+    "webhooks": "Webhook operations",
+    "processed": "Processed",
+    "state": {
+      "healthy": "Healthy",
+      "reachable": "Reachable only",
+      "degraded": "Degraded",
+      "access_required": "Access required",
+      "unavailable": "Unreachable / failed response",
+      "invalid_response": "Invalid response",
+      "rate_limited": "Rate limited",
+      "not_configured": "Not configured",
+      "redirected": "Redirected",
+      "unknown": "Unknown"
+    }
   }
 }

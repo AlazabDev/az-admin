@@ -23,6 +23,7 @@ jobs:
       - run: npm run test:infrastructure
       - run: npm run test:integrations
       - run: npm run test:ai
+      - run: npm run test:monitoring
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
@@ -59,3 +60,5 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f tests/sql/ai-fixture.sql
       - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/*_az_admin_ai.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/sql/ai-assertions.sql
+      - run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/*_az_admin_monitoring.sql
+      - run: psql -v ON_ERROR_STOP=1 -f tests/sql/monitoring-assertions.sql
